@@ -59,7 +59,7 @@ class Verdict(BaseModel):
     cited_sources: list[str]       # List of document_ids from RAG passages
     reasoning_trace: str           # Full chain-of-thought for audit log
     rag_passages_used: list[RAGPassage]
-    model_used: str                # "gemini-2.5-flash" | "gemini-2.5-pro"
+    model_used: str                # "gemini-1.5-flash" | "gemini-1.5-pro"
     processing_ms: int             # End-to-end latency in milliseconds
 
 

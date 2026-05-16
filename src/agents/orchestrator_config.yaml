@@ -6,7 +6,7 @@ description: >
   Coordinates parallel dispatch of RAG retrieval and risk scoring for
   each incoming threat scan. Aggregates results and passes the combined
   rag_context + verdict to the response flow.
-model: gemini-2.5-flash-001
+model: gemini-1.5-flash-001
 region: asia-southeast1
 
 instructions: |

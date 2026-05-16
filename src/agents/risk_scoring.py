@@ -2,7 +2,7 @@
 ScamSentinel MY — Risk Scoring Agent (Gemini Chain-of-Thought)
 
 The most critical agent. Runs a structured 5-step chain-of-thought
-analysis using Gemini 2.5 Flash (with Pro fallback) to produce a
+analysis using Gemini 1.5 Flash (with Pro fallback) to produce a
 risk verdict for any scanned threat payload.
 
 IMPORTANT: The system prompt must be used EXACTLY as written.
@@ -99,8 +99,8 @@ async def score_risk(
     rag_context: list[RAGPassage]
 ) -> Verdict:
     """
-    Runs the Gemini 2.5 Flash chain-of-thought risk scoring pipeline.
-    Falls back to Gemini 2.5 Pro if Flash returns confidence < 0.5.
+    Runs the Gemini 1.5 Flash chain-of-thought risk scoring pipeline.
+    Falls back to Gemini 1.5 Pro if Flash returns confidence < 0.5.
     """
     formatted_rag = format_rag_context(rag_context)
 
@@ -120,7 +120,7 @@ Produce the verdict JSON now.
     verdict_dict = await _call_gemini(
         system_prompt=RISK_SCORING_SYSTEM_PROMPT,
         user_message=user_message,
-        model="gemini-2.5-flash"
+        model="gemini-1.5-flash"
     )
 
     # Fallback to Pro if Flash confidence is too low
@@ -128,11 +128,11 @@ Produce the verdict JSON now.
         verdict_dict = await _call_gemini(
             system_prompt=RISK_SCORING_SYSTEM_PROMPT,
             user_message=user_message,
-            model="gemini-2.5-pro"
+            model="gemini-1.5-pro"
         )
-        model_used = "gemini-2.5-pro"
+        model_used = "gemini-1.5-pro"
     else:
-        model_used = "gemini-2.5-flash"
+        model_used = "gemini-1.5-flash"
 
     processing_ms = int((time.time() - start) * 1000)
 

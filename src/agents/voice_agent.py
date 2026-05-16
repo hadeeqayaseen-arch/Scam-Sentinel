@@ -1,7 +1,7 @@
 """
 ScamSentinel MY — Voice Agent (Gemini Live WebSocket)
 
-Real-time voice transcription and analysis using Gemini 2.5 Flash Live.
+Real-time voice transcription and analysis using Gemini 1.5 Flash Live.
 Receives audio chunks from the browser via WebSocket, streams transcription
 back in real time, and triggers the full scan pipeline when the user
 stops speaking.
@@ -47,7 +47,7 @@ async def handle_voice_websocket(websocket: WebSocket, user_id: str):
         client = genai.Client(api_key=settings.GEMINI_API_KEY)
 
         async with client.aio.live.connect(
-            model="gemini-2.5-flash-live-001",
+            model="gemini-1.5-flash-001",
             config=LiveConnectConfig(
                 response_modalities=[Modality.TEXT],
                 system_instruction=VOICE_SYSTEM_PROMPT,

@@ -48,7 +48,7 @@ async def run_orchestrator(request: ScanRequest) -> ScanResponse:
 
     # Add processing time
     raw_verdict.processing_ms = int(time.time() * 1000) - start_ms
-    raw_verdict.model_used = raw_verdict.model_used or "gemini-2.5-flash"
+    raw_verdict.model_used = raw_verdict.model_used or "gemini-1.5-flash"
 
     # Write audit log to Firestore before triggering response
     try:
